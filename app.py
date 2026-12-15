@@ -163,6 +163,11 @@ with tabs[0]:
             "Phones, games and social media are part of every student's day, and people often ask "
             "if they make us less happy. University counselling units could use this kind of model "
             "to plan digital wellbeing activities. It should not be used to label one person.")
+        st.subheader("Why I chose this topic")
+        st.write(
+            "I live in a dormitory and I see many people around me who are addicted to social media, "
+            "so I was curious about this topic. I thought everyone would give the same answer: "
+            "social media addiction.")
         st.subheader("Dataset")
         st.markdown(
             f"**Digital Addiction Research Dataset**, Mendeley Data, version 2: "
@@ -383,6 +388,11 @@ with tabs[3]:
         "by chance, because it has many possible split points.\n"
         "- In this data, personality says more about happiness than phone use. This does not show "
         "what causes happiness.")
+    st.subheader("My opinion")
+    st.write(
+        "I think this result makes sense. A person's social life affects happiness more than phone addiction, "
+        "because unhappy people can scroll on their phones until morning, but happy people can do "
+        "it too.")
     st.write("All 12 variables were kept, because the list is short and choosing features again and "
              "again on a small dataset can overfit.")
 
@@ -431,6 +441,8 @@ with tabs[4]:
         "Limitations: all scores come from students' own answers, the group is small, and happiness "
         "also depends on things that are not in the data, such as health, money and family. "
         "A prediction for one person is often wrong.")
+    st.write("**What could make it better?** I think adding screen time to the data could improve "
+             "the model.")
 
 # --------------------------------------------------------------- Tab 6
 with tabs[5]:
@@ -477,3 +489,23 @@ with tabs[5]:
         st.caption(f"About {results['error'] * 10:.0f} of 10 predictions are wrong. This is not a "
                    "diagnosis. If you feel low for a long time, please talk to your university's "
                    "counselling unit or a doctor.")
+
+    st.subheader("Example tests")
+    examples = {
+        "All scores at the median, no games": {},
+        "Extraversion = 1": {EXTRAVERSION: 1.0},
+        "Extraversion = 5": {EXTRAVERSION: 5.0},
+        "Smartphone addiction = 1": {"Smartphone addiction": 1.0},
+        "Smartphone addiction = 5": {"Smartphone addiction": 5.0},
+        "Gaming addiction = 4.5": {GAMING: 4.5},
+    }
+    start = medians.round(1).to_dict() | {GAMING: 0.0}
+    tests = pd.DataFrame([start | change for change in examples.values()])[FEATURES]
+    happier = model.predict_proba(tests)[:, list(model.classes_).index("Happier")]
+    st.dataframe(pd.DataFrame({
+        "Changed value": list(examples), "Prediction": model.predict(tests),
+        "Happier": [f"{value:.0%}" for value in happier]}), hide_index=True)
+    st.write(
+        "Only one score changes in each row. Low extraversion or a high gaming score changes the "
+        "prediction to Less happy. Smartphone addiction gives the same result at 1 and at 5, which "
+        "fits its weak relationship in Tab 4.")
