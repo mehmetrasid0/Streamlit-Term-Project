@@ -51,6 +51,6 @@ It was tested with Python 3.12.
 
 - **Tool:** Claude (Claude Code, Anthropic).
 - **What it did:** It searched for datasets, planned the project, and wrote the code in `app.py`, the other explanations in the app and this README.
-- **What I did:** I chose the area (psychological tests done in Türkiye) and approved this dataset from the suggestions. I wrote the texts under "Why I chose this topic", "My opinion" and "What could make it better?" myself.
+- **What I did:** I chose the area (psychological tests done in Türkiye) and approved this dataset from the suggestions. I wrote the texts under "Why I chose this topic", "My opinion", "What could make it better?" and "My comment" myself.
 - **How the output was checked:** Claude ran the app, tested the prediction form with different inputs, and looked at every tab.
-- **My own checks:** TODO: write what you checked or changed yourself.
+- **My own checks:** I deployed the app, read the results of the example tests that Claude ran, and wrote my comments about them.

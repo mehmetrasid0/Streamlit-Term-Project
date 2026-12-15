@@ -40,6 +40,7 @@ PERSONALITY = ["Extraversion", "Conscientiousness", "Agreeableness", "Openness",
 DIGITAL = ["Fear of missing out", "Smartphone addiction", GAMING, "Social media: tolerance",
            "Social media: communication", "Social media: problem", "Social media: information"]
 FEATURES = PERSONALITY + DIGITAL
+PHONE_AND_SOCIAL = [name for name in DIGITAL if name.startswith(("Smartphone", "Social media"))]
 
 TARGET = "Group"
 CLASSES = ["Less happy", "Happier"]
@@ -241,6 +242,9 @@ with tabs[1]:
             f"{medians['Less happy']:.1f} for less happy students. The whole blue box is higher, so "
             "outgoing students are more often in the happier group. The boxes still overlap, so "
             "this variable helps but cannot separate the classes alone.")
+        st.write(
+            "**My comment:** there are 4 extreme value in my boxblot. they are not outgoing but they "
+            "are also in the happier group. and it come to my words. not certain but clue")
 
     left, right = st.columns([3, 2])
     with left:
@@ -494,8 +498,10 @@ with tabs[5]:
         "All scores at the median, no games": {},
         "Extraversion = 1": {EXTRAVERSION: 1.0},
         "Extraversion = 5": {EXTRAVERSION: 5.0},
-        "Smartphone addiction = 1": {"Smartphone addiction": 1.0},
-        "Smartphone addiction = 5": {"Smartphone addiction": 5.0},
+        "Conscientiousness = 1": {"Conscientiousness": 1.0},
+        "Conscientiousness = 5": {"Conscientiousness": 5.0},
+        "Smartphone and all social media scores = 1": dict.fromkeys(PHONE_AND_SOCIAL, 1.0),
+        "Smartphone and all social media scores = 5": dict.fromkeys(PHONE_AND_SOCIAL, 5.0),
         "Gaming addiction = 4.5": {GAMING: 4.5},
     }
     start = medians.round(1).to_dict() | {GAMING: 0.0}
@@ -505,6 +511,10 @@ with tabs[5]:
         "Changed value": list(examples), "Prediction": model.predict(tests),
         "Happier": [f"{value:.0%}" for value in happier]}), hide_index=True)
     st.write(
-        "Only one score changes in each row. Low extraversion or a high gaming score changes the "
-        "prediction to Less happy. Smartphone addiction gives the same result at 1 and at 5, which "
-        "fits its weak relationship in Tab 4.")
+        "Each row changes only the scores in the first column. The other scores stay at the median.")
+    st.write(
+        "**My comment:** Phone and Social media addiction did not change any result. this is our "
+        "unexpected result.anyone would not say that right now. Because there is a norm in public. "
+        '"Who is more spend time with one . that shows he/she sad".extraversion and '
+        "responsiblities affected lots of thing. they are our main variables. they provide us clue "
+        "but not exact result.")
