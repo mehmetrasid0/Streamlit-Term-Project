@@ -3,7 +3,7 @@
 - **Name:** Mehmet Raşid Ünlüel
 - **Student number:** 0515230018
 - **Course:** Programming for Data Science, Term Project
-- **App:** TODO: add the app link after deployment
+- **App:** https://app-term-project-ygc7bth7uofvdtnkfjdb6n.streamlit.app/
 
 This Streamlit app predicts if a university student is in the happier or the less happy half of a group. It uses personality scores and scores about phone, game and social media use. You can look at the data, see which variables are important, and try the model with your own values.
 
