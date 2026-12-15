@@ -165,9 +165,9 @@ with tabs[0]:
             "to plan digital wellbeing activities. It should not be used to label one person.")
         st.subheader("Why I chose this topic")
         st.write(
-            "I live in a dormitory and I see many people around me who are addicted to social media, "
-            "so I was curious about this topic. I thought everyone would give the same answer: "
-            "social media addiction.")
+            "I am living in dormitory. And ı have lots of friends who have a phone addict. There are "
+            "lots of student in my room. İn my observation, Everyone might say social media addict "
+            "affect happines more than personalty type.")
         st.subheader("Dataset")
         st.markdown(
             f"**Digital Addiction Research Dataset**, Mendeley Data, version 2: "
@@ -390,9 +390,8 @@ with tabs[3]:
         "what causes happiness.")
     st.subheader("My opinion")
     st.write(
-        "I think this result makes sense. A person's social life affects happiness more than phone addiction, "
-        "because unhappy people can scroll on their phones until morning, but happy people can do "
-        "it too.")
+        "Yes. Result is satisfied me. Because either sad or happy people use phone in this years. "
+        "Phone is part of our life. İt can not show us which user is happier.")
     st.write("All 12 variables were kept, because the list is short and choosing features again and "
              "again on a small dataset can overfit.")
 
@@ -441,8 +440,8 @@ with tabs[4]:
         "Limitations: all scores come from students' own answers, the group is small, and happiness "
         "also depends on things that are not in the data, such as health, money and family. "
         "A prediction for one person is often wrong.")
-    st.write("**What could make it better?** I think adding screen time to the data could improve "
-             "the model.")
+    st.write("**What could make it better?** ı think Screen time is crutical thing in this "
+             "situation. because there are differences between 2 hours user and 9 hours user.")
 
 # --------------------------------------------------------------- Tab 6
 with tabs[5]:
